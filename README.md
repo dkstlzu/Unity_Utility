@@ -3,7 +3,9 @@ For Utility, Helper classes can be used in Unity commonly.
 
 Compatiable with Unity version 2021 LTS or later
 
-Dependencies : [Unity Input System](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.4/manual/index.html), [TextMeshPro](https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/manual/index.html), [Bezier Curve](http://www.bansheegz.com/BGCurve/UserGuide/).
+Dependencies (installed automatically via package.json) : [Editor Coroutines](https://docs.unity3d.com/Packages/com.unity.editorcoroutines@1.0/manual/index.html), [TextMeshPro](https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/manual/index.html)
+
+Optional : [Unity Input System](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.4/manual/index.html) - DevConsole, ESCManager input handling and InputSystemExtensions are compiled only when `ENABLE_INPUT_SYSTEM` is defined (Active Input Handling set to Input System or Both).
 
 ## NameSpaces
 *dkstlzu.Utility* : Main
@@ -115,13 +117,6 @@ ListBasedPriorityQueue.cs : Simple PriorityQueue which old c# does not have (Use
 
 *Sound/WorldSoundManager.cs* : Unity Component Managing to play Sound in Unity using UnityEngine.AudioSource using [ObjectPool](/Runtime/ObjectPool/ObjectPool.cs)
 
-### - ThirdParties Folder
->Depedencies
-
-*BezierCurve.cs* : Wrapper Class implementing generic method of [BansheeGz](http://www.bansheegz.com/BGCurve/UserGuide/)
-
-*ThirdParties/BansheeGz* : [BansheeGz library](http://www.bansheegz.com/BGCurve/UserGuide/) on Dependencies
-
 ### - UI Folder
 
 *UI/ESCManager.cs* : Unity Component managing ESCAction specifically for UIs
@@ -163,9 +158,6 @@ ObjectOpenCloseEditor.cs : Offer trigger-able buttons in editor
 
 \[CustomEditor of [UniqueComponent](/Runtime/UniqueComponent.cs)\]  
 *UniqueComponentEditor.cs* : Expose HashID only when Unique Method is HashID
-
-### - BansheeGz Folder
-> ThirdParty Editor (Do not touch without error)
 
 ### - Utility Folder
 *Utility/EditorInspectorUtility.cs* : Helper Class providing GroupPropertyField used on Editor.OnInspectorGUI()
