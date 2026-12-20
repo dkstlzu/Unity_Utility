@@ -23,6 +23,12 @@ namespace dkstlzu.Utility
 
         static Dictionary<string, Component> _componentsDict = new Dictionary<string, Component>();
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            _componentsDict.Clear();
+        }
+
         void Awake()
         {
             if (!Add(TargetComponent, Uniqueness, HashID, ReplacePreviousOne))
@@ -53,7 +59,7 @@ namespace dkstlzu.Utility
             Assert.IsNotNull(hashID);
             Assert.AreNotEqual(string.Empty, hashID);
             
-            if (_componentsDict.TryGetValue(hashID, out Component previous))
+            if (_componentsDict.TryGetValue(hashID, out Component previous) && previous != null)
             {
                 if (replacePrevious)
                 {
@@ -68,7 +74,7 @@ namespace dkstlzu.Utility
                 return replacePrevious;
             }
             
-            _componentsDict.Add(hashID, component);
+            _componentsDict[hashID] = component;
             return true;
         }
 
@@ -76,7 +82,7 @@ namespace dkstlzu.Utility
         {
             if (component != null)
             {
-                if (component is Transform || component is RectTransform) DestroyImmediate(component.gameObject);
+                if (component is Transform) DestroyImmediate(component.gameObject);
                 else DestroyImmediate(component);
             }
         }

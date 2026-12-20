@@ -67,6 +67,8 @@ namespace dkstlzu.Utility
         {
             distance = direction == default ? 0 : distance;
             direction = direction == default ? Vector3.forward : direction.normalized;
+            // default(Quaternion)은 (0,0,0,0)으로 유효한 회전이 아닙니다.
+            if (orientation == default) orientation = Quaternion.identity;
             int foundNum = Physics.BoxCastNonAlloc(origin, size, direction, results, orientation, distance, layerMask, triggerInteraction);
 
 #if UNITY_EDITOR
@@ -169,6 +171,12 @@ namespace dkstlzu.Utility
 
 #if UNITY_EDITOR
         public static List<SphereDrawData> SphereHandleInfoList = new List<SphereDrawData>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            SphereHandleInfoList.Clear();
+        }
         
         [Serializable]
         public struct SphereDrawData
@@ -193,7 +201,9 @@ namespace dkstlzu.Utility
                 SphereHandleInfoList.Add(new SphereDrawData(){Origin = origin + vectorDistance, Radius = radius, Color = found ? HitColor : UnHitColor});
                 
                 Vector3 s1, s2, d1, d2;
-                var vec = Vector3.Cross(direction, SceneView.lastActiveSceneView.camera.transform.forward).normalized;
+                var sceneView = SceneView.lastActiveSceneView;
+                Vector3 viewForward = sceneView != null ? sceneView.camera.transform.forward : Vector3.forward;
+                var vec = Vector3.Cross(direction, viewForward).normalized;
 
                 s1 = origin + vec * radius;
                 s2 = origin + -vec * radius;

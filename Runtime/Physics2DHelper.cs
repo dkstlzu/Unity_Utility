@@ -13,7 +13,7 @@ namespace dkstlzu.Utility
 {
     /// <summary>
     /// Physics2D 의 종류별 cast에 대해서 gizmo기능을 제공합니다.
-    /// 내부적으로 NonAlloc 종류의 cast를 최대한 사용하며(<see cref="RadialCast"/>>는 제외)
+    /// 내부적으로 결과 배열을 재사용하는 non-alloc 방식의 cast를 최대한 사용하며(<see cref="RadialCast"/>>는 제외)
     /// hit일 시에 빨간색, un-hit일 시에 초록색으로 표시합니다.
     /// </summary>
     public static class Physics2DHelper
@@ -40,6 +40,18 @@ namespace dkstlzu.Utility
         private static float GetDrawableDistance(float distance) => PhysicsHelper.GetDrawableDistance(distance);
 #endif
 
+        /// <summary>
+        /// 구 NonAlloc API(layerMask, minDepth, maxDepth 인자)와 같은 조건의 ContactFilter2D를 만듭니다.
+        /// </summary>
+        private static ContactFilter2D CreateFilter(int layerMask, float minDepth, float maxDepth)
+        {
+            var filter = new ContactFilter2D();
+            filter.SetLayerMask(layerMask);
+            filter.SetDepth(minDepth, maxDepth);
+            filter.useTriggers = Physics2D.queriesHitTriggers;
+            return filter;
+        }
+
         #region RayCast
 
         public static ReadOnlySpan<RaycastHit2D> RayCast(Vector3 origin, Vector3 direction, RaycastHit2D[] results, float distance = Mathf.Infinity,
@@ -47,7 +59,7 @@ namespace dkstlzu.Utility
         {
             distance = direction == default ? 0 : distance;
             direction = direction == default ? Vector2.right : direction.normalized;
-            int foundNum = Physics2D.RaycastNonAlloc(origin, direction, results, distance, layerMask, minDepth, maxDepth);
+            int foundNum = Physics2D.Raycast(origin, direction, CreateFilter(layerMask, minDepth, maxDepth), results, distance);
 
 #if UNITY_EDITOR
             if (DrawGizmo) DrawRayCastGizmo(origin, direction, foundNum > 0, distance, foundNum > 0 ? results[0] : default);
@@ -74,7 +86,7 @@ namespace dkstlzu.Utility
         {
             distance = direction == default ? 0 : distance;
             direction = direction == default ? Vector2.right : direction.normalized;
-            int foundNum = Physics2D.BoxCastNonAlloc(origin, size, angle, direction, results, distance, layerMask, minDepth, maxDepth);
+            int foundNum = Physics2D.BoxCast(origin, size, angle, direction, CreateFilter(layerMask, minDepth, maxDepth), results, distance);
 
 #if UNITY_EDITOR
             if (DrawGizmo) DrawBoxCastGizmo(origin, size, angle, direction, foundNum > 0, distance);
@@ -144,7 +156,7 @@ namespace dkstlzu.Utility
         {
             distance = direction == default ? 0 : distance;
             direction = direction == default ? Vector2.right : direction.normalized;
-            int foundNum = Physics2D.CircleCastNonAlloc(origin, radius, direction, results, distance, layerMask, minDepth, maxDepth);
+            int foundNum = Physics2D.CircleCast(origin, radius, direction, CreateFilter(layerMask, minDepth, maxDepth), results, distance);
 
 #if UNITY_EDITOR
             if (DrawGizmo) DrawCircleCastGizmo(origin, radius, direction, foundNum > 0, distance);

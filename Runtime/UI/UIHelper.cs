@@ -9,6 +9,12 @@ namespace dkstlzu.Utility.UI
         private static AnimationCurve _defaultCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
         public static Dictionary<Transform, TaskManagerTask> TaskDict = new Dictionary<Transform, TaskManagerTask>();
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            TaskDict.Clear();
+        }
+
         public static bool ScaleOpen(Transform transform, float time, bool force = false)
         {
             TaskManagerTask task;

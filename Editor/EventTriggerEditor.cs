@@ -245,12 +245,12 @@ namespace dkstlzu.Utility
         protected override void Set2DColliderSettings()
         {
             base.Set2DColliderSettings();
-            Rigidbody.objectReferenceValue = _et.gameObject.GetComponent<Rigidbody>();
+            Rigidbody.objectReferenceValue = _et.gameObject.GetComponent<Rigidbody2D>();
 
             if (!Rigidbody.objectReferenceValue)
             {
                 var rb = _et.gameObject.AddComponent<Rigidbody2D>();
-                rb.isKinematic = true;
+                rb.bodyType = RigidbodyType2D.Kinematic;
                 rb.gravityScale = 0;
                 Rigidbody.objectReferenceValue = rb;
             }

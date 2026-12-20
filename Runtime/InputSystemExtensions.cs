@@ -8,6 +8,12 @@ namespace dkstlzu.Utility
     public static class InputSystemExtensions
     {
         private static HashSet<Guid> _set = new HashSet<Guid>();
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            _set.Clear();
+        }
         
         public static void EnableAlone(this InputActionAsset inputAsset)
         {

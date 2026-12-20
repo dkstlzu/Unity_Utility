@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Assertions;
-using Enumerable = System.Linq.Enumerable;
 
 namespace dkstlzu.Utility
 {
@@ -23,14 +22,6 @@ namespace dkstlzu.Utility
     
     public abstract class UpdateManager<T, TUpdatable> : IUpdateManager where TUpdatable : IUpdatableBase<T>
     {
-        protected class HashComparer : IComparer<TUpdatable>
-        {
-            public int Compare(TUpdatable x, TUpdatable y)
-            {
-                return y.GetHashCode() - x.GetHashCode();
-            }
-        }
-
         public bool Enabled = true;
         
         protected Dictionary<int, Dictionary<int, TUpdatable>> _updatableList = new Dictionary<int, Dictionary<int, TUpdatable>>();
@@ -38,7 +29,6 @@ namespace dkstlzu.Utility
         protected Dictionary<int, List<int>> _keyDict = new Dictionary<int, List<int>>();
         protected HashSet<int> _orderSet = new HashSet<int>();
         protected int[] _orders;
-        protected Dictionary<int, HashSet<int>> _unregistered =  new Dictionary<int, HashSet<int>>();
 
         public string Name { get; protected set; }
         public int Count
@@ -132,13 +122,6 @@ namespace dkstlzu.Utility
                     _orders = _orderSet.OrderBy(order => order).ToArray();
                 }
             }
-
-            if (!_unregistered.ContainsKey(order))
-            {
-                _unregistered.Add(order, new HashSet<int>());
-            }
-            
-            _unregistered[order].Add(hashCode);
         }
 
         public void Clear()
@@ -155,6 +138,9 @@ namespace dkstlzu.Utility
 
             _updatableList.Clear();
             _updatableCounts.Clear();
+            _keyDict.Clear();
+            _orderSet.Clear();
+            _orders = null;
         }
 
         public void ManagerUpdate(float delta)
@@ -319,7 +305,7 @@ namespace dkstlzu.Utility
 
                 if (this is TUpdatable updatable)
                 {
-                    Manager.Unregister(updatable);
+                    Manager.Unregister(updatable, _registeredOrder);
                     OnUnregister?.Invoke();
                 }
             }

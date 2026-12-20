@@ -31,7 +31,7 @@ namespace dkstlzu.Utility.UI
             ESCInputAction.Enable();
         }
 
-        void Disable()
+        void OnDisable()
         {
             ESCInputAction.Disable();
         }
@@ -73,26 +73,27 @@ namespace dkstlzu.Utility.UI
 
         public void ESC()
         {
-            var keys = _pq.Keys;
-
-            for (int i = 0; i < keys.Count; i++)
+            // DuplicateKeyComparer는 0을 반환하지 않기 때문에 Remove(key)/인덱서로는 찾을 수 없습니다. 인덱스로 접근합니다.
+            while (_pq.Count > 0)
             {
+                Action action = _pq.Values[0];
+                _pq.RemoveAt(0);
+
                 try
                 {
-                    _pq[keys[i]]?.Invoke();
-                    _pq.Remove(keys[i]);
+                    action?.Invoke();
                     return;
                 }
-                catch (Exception )
+                catch (Exception e)
                 {
-                    _pq.Remove(keys[i]);
+                    Debug.LogException(e);
                 }
             }
         }
 
         public void AddItem(Action action, int priority)
         {
-            _pq.TryAdd(priority, action);
+            _pq.Add(priority, action);
         }
     }
 }

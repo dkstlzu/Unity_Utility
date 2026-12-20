@@ -2,7 +2,7 @@
 
 namespace dkstlzu.Utility
 {
-    public static class UnityUtility
+    public static class EditorDevMenu
     {
         [MenuItem("Dev/도메인 리로드 %#r")]
         public static void ReloadDomain()

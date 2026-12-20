@@ -63,10 +63,10 @@ namespace dkstlzu.Utility
             fadeEffect.FadeCanvas.worldCamera = fadeEffect.FadeCamera;
 
 #if USING_URP
-            UniversalAdditionalCameraData data = fadeEffect.fadeCamera.GetUniversalAdditionalCameraData();
+            UniversalAdditionalCameraData data = fadeEffect.FadeCamera.GetUniversalAdditionalCameraData();
             data.renderType = CameraRenderType.Overlay;
             UniversalAdditionalCameraData cameraData = Camera.main.GetUniversalAdditionalCameraData();
-            cameraData.cameraStack.Add(fadeEffect.fadeCamera);
+            cameraData.cameraStack.Add(fadeEffect.FadeCamera);
 #endif
             return fadeEffect;
         }
@@ -142,7 +142,7 @@ namespace dkstlzu.Utility
         public void Dispose()
         {
 #if USING_URP
-            Camera.main.GetUniversalAdditionalCameraData().cameraStack.Remove(fadeCamera);
+            Camera.main.GetUniversalAdditionalCameraData().cameraStack.Remove(FadeCamera);
 #endif
             Destroy(FadeCamera.gameObject);
         }

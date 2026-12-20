@@ -1,5 +1,4 @@
-﻿using JetBrains.Annotations;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -94,7 +93,7 @@ namespace dkstlzu.Utility
             {
                 if (!_instance)
                 {
-                    _instance = FindObjectOfType<T>();
+                    _instance = FindAnyObjectByType<T>();
                 }
                 
                 return _instance;
@@ -105,7 +104,7 @@ namespace dkstlzu.Utility
         {
             if (!_instance)
             {
-                _instance = FindObjectOfType<T>();
+                _instance = FindAnyObjectByType<T>();
             }
 
             if (_instance)

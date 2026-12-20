@@ -117,7 +117,8 @@ namespace dkstlzu.Utility
 
             for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
             {
-                sceneNames.Add(SceneManager.GetSceneByBuildIndex(i).name);
+                // GetSceneByBuildIndex는 로드된 씬만 유효한 이름을 돌려주므로 경로에서 이름을 얻습니다.
+                sceneNames.Add(System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(i)));
             }
 
             return new SceneCallback(sceneNames);
@@ -136,7 +137,7 @@ namespace dkstlzu.Utility
             if (OnLoadCallBackDict.ContainsKey(sceneName))
             {
                 OnLoadCallBackDict[sceneName] -= action;
-                if (OnLoadCallBackDict[sceneName].GetInvocationList().Length == 0)
+                if (OnLoadCallBackDict[sceneName] == null)
                 {
                     OnLoadCallBackDict.Remove(sceneName);
                 }
@@ -155,7 +156,7 @@ namespace dkstlzu.Utility
             if (OnUnloadCallBackDict.ContainsKey(sceneName))
             {
                 OnUnloadCallBackDict[sceneName] -= action;
-                if (OnUnloadCallBackDict[sceneName].GetInvocationList().Length == 0)
+                if (OnUnloadCallBackDict[sceneName] == null)
                 {
                     OnUnloadCallBackDict.Remove(sceneName);
                 }

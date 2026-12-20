@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR || DEVELOPMENT_BUILD || UNITY_5_3_OR_NEWER
+﻿#if UNITY_5_3_OR_NEWER
 #define UNITY
 #endif
 
@@ -148,6 +148,13 @@ public class Printer
     }
 
     private static FramePrinter framePrinterInstance;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        framePrinterInstance = null;
+        MonoBehaviour.instance = null;
+    }
 #endif
 
 #endif
@@ -381,10 +388,10 @@ public class Printer
 
 #if UNITY_EDITOR
     [UnityEditor.Callbacks.OnOpenAsset(1)]
-    private static bool OnOpenDebugLog(int instance, int line)
+    private static bool OnOpenDebugLog(EntityId entityId, int line)
     {
-        string name = EditorUtility.InstanceIDToObject(instance).name;
-        if (!name.Equals(nameof(Printer))) return false;
+        var asset = EditorUtility.EntityIdToObject(entityId);
+        if (asset == null || !asset.name.Equals(nameof(Printer))) return false;
 
         // 에디터 콘솔 윈도우의 인스턴스를 찾는다.
         var assembly = Assembly.GetAssembly(typeof(EditorWindow));

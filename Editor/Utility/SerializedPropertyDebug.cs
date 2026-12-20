@@ -181,7 +181,7 @@ namespace dkstlzu.Utility
             log.AppendLine("isExpanded = " + sp.isExpanded);
             log.AppendLine("isInstantiatedPrefab = " + sp.isInstantiatedPrefab);
             log.AppendLine("name = " + sp.name);
-            log.AppendLine("objectReferenceInstanceIDValue = " + sp.objectReferenceInstanceIDValue);
+            log.AppendLine("objectReferenceEntityIdValue = " + sp.objectReferenceEntityIdValue);
             log.AppendLine("objectReferenceValue = " + sp.objectReferenceValue);
             log.AppendLine("prefabOverride = " + sp.prefabOverride);
             log.AppendLine("propertyPath = " + sp.propertyPath);

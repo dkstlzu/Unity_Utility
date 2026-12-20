@@ -3,29 +3,9 @@ using UnityEngine.UIElements;
 
 namespace dkstlzu.Utility
 {
-    public class LineElement : DraggableVisualElement
+    [UxmlElement]
+    public partial class LineElement : DraggableVisualElement
     {
-        public new class UxmlFactory : UxmlFactory<LineElement, UxmlTraits> {}
-        
-        public new class UxmlTraits : VisualElement.UxmlTraits
-        {
-            private UxmlFloatAttributeDescription _lineWidth = new UxmlFloatAttributeDescription() { name = "LineWidth", defaultValue = 1 };
-            private UxmlFloatAttributeDescription _point1X = new UxmlFloatAttributeDescription() { name = "Point1X", defaultValue = 0 };
-            private UxmlFloatAttributeDescription _point1Y = new UxmlFloatAttributeDescription() { name = "Point1Y", defaultValue = 0 };
-            private UxmlFloatAttributeDescription _point2X = new UxmlFloatAttributeDescription() { name = "Point2X", defaultValue = 0 };
-            private UxmlFloatAttributeDescription _point2Y = new UxmlFloatAttributeDescription() { name = "Point2Y", defaultValue = 0 };
-
-            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc)
-            {
-                base.Init(ve, bag, cc);
-                LineElement line = ve as LineElement;
-
-                line.LineWidth = _lineWidth.GetValueFromBag(bag, cc);
-                line.SetPoints(new Vector2(_point1X.GetValueFromBag(bag, cc), _point1Y.GetValueFromBag(bag, cc)), 
-                    new Vector2(_point2X.GetValueFromBag(bag, cc), _point2Y.GetValueFromBag(bag, cc)));
-            }
-        }
-
         public const int DEFAULT_WIDTH = 1;
         public const string DRAGANDDROP_DATA_KEY = "LineElement";
 
@@ -33,6 +13,7 @@ namespace dkstlzu.Utility
         public Vector2 Point2 { get; private set; }
         public float AngleInRadian { get; private set; }
         private float _lineWidth;
+        [UxmlAttribute("LineWidth")]
         public float LineWidth
         {
             get => _lineWidth;

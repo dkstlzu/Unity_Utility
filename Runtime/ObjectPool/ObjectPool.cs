@@ -415,7 +415,7 @@ namespace dkstlzu.Utility
             {
                 var t = Q.Dequeue();
                         
-                Object.Destroy(t);
+                Object.Destroy(t.gameObject);
             }
         }
         
@@ -453,7 +453,7 @@ namespace dkstlzu.Utility
                 return (GameObjectPool<T>)pool;
             }
             
-            var newPool = new GameObjectPool<T>(ObjectPoolMonoBehaviour.GameObject.transform);
+            var newPool = new GameObjectPool<T>(parent);
             newPool._initialCapacity = initialSize < 0 ? DEFAULT_CAPACITY : initialSize;
             TryAddPool(newPool.HashKey, newPool);
             newPool.initialize(newPool._initialCapacity);
@@ -519,7 +519,7 @@ namespace dkstlzu.Utility
             {
                 var t = Q.Dequeue();
                         
-                Object.Destroy(t);
+                Object.Destroy(t.gameObject);
             }
         }
         

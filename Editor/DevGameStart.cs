@@ -23,14 +23,17 @@ public class DevGameStartData : ScriptableObject
         {
             if (_default == null)
             {
-#if UNITY_EDITOR
                 _default = AssetDatabase.LoadAssetAtPath<DevGameStartData>(DEFAULT_SETTING_PATH);
             
                 if (_default == null)
                 {
-                    if (!AssetDatabase.IsValidFolder(DEFAULT_SETTING_FOLDER))
+                    if (!AssetDatabase.IsValidFolder("Assets/Settings"))
                     {
                         AssetDatabase.CreateFolder("Assets", "Settings");
+                    }
+
+                    if (!AssetDatabase.IsValidFolder("Assets/Settings/Resources"))
+                    {
                         AssetDatabase.CreateFolder("Assets/Settings", "Resources");
                     }
                     
@@ -39,9 +42,6 @@ public class DevGameStartData : ScriptableObject
                     AssetDatabase.SaveAssets();
                     AssetDatabase.Refresh();
                 }
-#else
-                _default = Resources.Load<DevGameStart>(DEFAULT_SETTING_FILE);
-#endif
             }
 
             return _default;

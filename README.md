@@ -1,9 +1,11 @@
 # Unity_Utility
 For Utility, Helper classes can be used in Unity commonly.
 
-Compatiable with Unity version 2021 LTS or later
+Requires Unity 7 (7000.0) or later. Unity 7 runs on CoreCLR (.NET 10, C# 14).
 
-Dependencies (installed automatically via package.json) : [Editor Coroutines](https://docs.unity3d.com/Packages/com.unity.editorcoroutines@1.0/manual/index.html), [TextMeshPro](https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/manual/index.html)
+For older Unity versions use tag `1.0` or a version before 1.1.0.
+
+Dependencies (installed automatically via package.json) : [Editor Coroutines](https://docs.unity3d.com/Packages/com.unity.editorcoroutines@1.0/manual/index.html), [uGUI 2.0](https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/index.html) (includes TextMeshPro since Unity 6)
 
 Optional : [Unity Input System](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.4/manual/index.html) - DevConsole, ESCManager input handling and InputSystemExtensions are compiled only when `ENABLE_INPUT_SYSTEM` is defined (Active Input Handling set to Input System or Both).
 
@@ -35,8 +37,7 @@ DevConsole.cs : Developer Command Console for Unity using [TMPRO](https://docs.u
 
 *Printer.cs* : Printer Helper Class in Unity provide Print Mode Division (Provide Editor ShortCut at [PrinterEditor](/Editor/PrinterEditor.cs))
 
-ListBasedPriorityQueue.cs : Simple PriorityQueue which old c# does not have (Used on [ESCManager](/Runtime/ESCManager.cs))
->[After .Net 6 Priority Queue is supported](https://learn.microsoft.com/ko-kr/dotnet/api/system.collections.generic.priorityqueue-2?view=net-6.0&viewFallbackFrom=netcore-3.1)
+> PriorityQueue was removed: use `System.Collections.Generic.PriorityQueue<TElement, TPriority>` from .NET (available on Unity 7).
 
 **:point_right:*SceneLoadCallback.cs*:point_left:** : UnityEngine.SceneManagement.SceneManager.\[sceneLoaded, sceneUnloaded\] Manager Class
 
@@ -84,17 +85,6 @@ ListBasedPriorityQueue.cs : Simple PriorityQueue which old c# does not have (Use
 
 >[After .Net 10 Generic Attribute is supported so these will be deprecated](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-10.0/generic-attributes)
 
-### - EventSystem Folder
-
->No Project use this system, was used on project which is doomed already
-*EventSystem/IEvent.cs* : Base Interface of Event used on EventSystem
-
-*EventSystem/Event.cs* : Base Class of Event used on EventSystem
-
-*EventSystem/EventDispatcher.cs* : Basic implementation of [IEventDispatcher](/Runtime/EventSystem/IEventDispatcher.cs) used on EventSystem
-
-*EventSystem/EventSystem.cs* : Unity Component managing this EventSystem (Internal Dictionary should be replaced as [SerializableDictionary](/Runtime/Serializables/SerializableDictionary.cs))
-
 ### - ObjectPool Folder
 
 *ObjectPool/GameObjectPoolMonoBehaviour.cs* : GameObjectPool Setter Component
@@ -138,9 +128,6 @@ public event Action AfterClose;
 
 \[CustomEditor of [DontDestroyManager](/Runtime/DontDestroyManager.cs)\]  
 *DontDestroyManagerEditor.cs* : Expose 'Use UniqueComponent' button to connect with [UniqueComponent](/Runtime/UniqueComponent.cs)
-
-*EditPrefab.cs* : Open new scene for edit prefab and save it over to original prefab object
-                  - which can handle the problem of editor script effect not applied to prefab because of serialization system of unity (ref from StackOverFlow and modified)
 
 \[CustomEditor of [EnumSettalbeMonoBehaviour](/Runtime/EnumSettalbeMonoBehaviour.cs)\]  
 :point_right:***EnumSettableEditor.cs* : Implementing dynamic enum type determination**:point_left:

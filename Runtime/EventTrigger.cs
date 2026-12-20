@@ -19,7 +19,7 @@ namespace dkstlzu.Utility
         }
 
         public Object Rigidbody;
-        public bool Use2D => _collider.GetType().IsAssignableFrom(typeof(Collider2D));
+        public bool Use2D => _collider is Collider2D;
         public bool IsReady;
         public string[] TargetTags;
         public LayerMask TargetLayerMask;
@@ -29,17 +29,9 @@ namespace dkstlzu.Utility
         public UnityEvent OnTriggerEnterEvent = new UnityEvent();
         public UnityEvent OnTriggerStayEvent = new UnityEvent();
         public UnityEvent OnTriggerExitEvent = new UnityEvent();
-#if UNITY_2020_1_OR_NEWER
         public UnityEvent<GameObject> OnTriggerEnterGOEvent = new UnityEvent<GameObject>();
         public UnityEvent<GameObject> OnTriggerStayGOEvent = new UnityEvent<GameObject>();
         public UnityEvent<GameObject> OnTriggerExitGOEvent = new UnityEvent<GameObject>();
-#else
-        [System.Serializable]
-        public class GameObjectUnityEvent : UnityEvent<GameObject> {}
-        public GameObjectUnityEvent OnTriggerEnterGOEvent = new GameObjectUnityEvent();
-        public GameObjectUnityEvent OnTriggerStayGOEvent = new GameObjectUnityEvent();
-        public GameObjectUnityEvent OnTriggerExitGOEvent = new GameObjectUnityEvent();
-#endif
         [SerializeField]
         private Object _collider;
 

@@ -41,25 +41,22 @@ namespace dkstlzu.Utility
             ClapIndexOfEnum(typeof(EnumType), from, to, out startIndex, out endIndex);
         }
 
+        /// <summary>
+        /// 로드된 모든 어셈블리에서 enum 타입을 찾습니다. (Unity 7은 Assembly-CSharp 이름에 의존할 수 없습니다)
+        /// </summary>
         public static Type GetEnumType(string enumName)
         {
-            Type type = null;
-            try
+            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
             {
-                type = Type.GetType(enumName + ", Assembly-CSharp-firstpass", true, true);
-            } catch(TypeLoadException)
-            {
-                UnityEngine.Debug.LogWarning("Wrong EnumName of Assembly-CSharp-firstpass in EnumHelper.GetEnumType(). Check Assembly or NameSpace");
-                try
+                Type type = assembly.GetType(enumName, false, true);
+                if (type != null && type.IsEnum)
                 {
-                    type = Type.GetType(enumName + ", Assembly-CSharp", true, true);
-                } catch(TypeLoadException)
-                {
-                    UnityEngine.Debug.LogWarning("Wrong EnumName of Assembly-CSharp in EnumHelper.GetEnumType(). Check Assembly or NameSpace");
+                    return type;
                 }
             }
 
-            return type;
+            UnityEngine.Debug.LogWarning($"EnumHelper.GetEnumType() : {enumName} 타입을 찾을 수 없습니다. 네임스페이스를 포함한 전체 이름인지 확인하세요.");
+            return null;
         }
 
         public static int GetFirstValue(Type type)

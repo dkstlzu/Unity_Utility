@@ -8,6 +8,13 @@ namespace dkstlzu.Utility.UI
     {
         public static DragAndDroppableUI DraggingUI;
         public static DragAndDroppableUI LastDraggedUI;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            DraggingUI = null;
+            LastDraggedUI = null;
+        }
         [System.NonSerialized] public RectTransform Rect;
         [System.NonSerialized] public bool SuccessfullyDropped = false;
         public int ID;

@@ -4,13 +4,13 @@ using UnityEngine;
 
 namespace dkstlzu.Utility
 {
-    public class LogWriter
+    public class LogWriter : IDisposable
     {
         public string FolderPath;
         public string FileName;
         public string Extention;
 
-        public string FullPath => Path.Combine(Application.streamingAssetsPath, FolderPath) + FileName + "." + Extention;
+        public string FullPath => Path.Combine(Application.streamingAssetsPath, FolderPath, FileName + "." + Extention);
         public bool IsValid => _writer != null;
 
         protected StreamWriter _writer = null;
@@ -47,9 +47,8 @@ namespace dkstlzu.Utility
             }
         }
 
-        ~LogWriter()
+        public void Dispose()
         {
-            Flush();
             Close();
         }
 
@@ -66,12 +65,13 @@ namespace dkstlzu.Utility
 
         public void Flush()
         {
-            _writer.Flush();
+            _writer?.Flush();
         }
 
         public virtual void Close()
         {
-            _writer.Close();
+            _writer?.Dispose();
+            _writer = null;
         }
 
         public void DebugWrite(string content)

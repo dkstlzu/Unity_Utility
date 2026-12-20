@@ -5,33 +5,12 @@ using UnityEngine.UIElements;
 
 namespace dkstlzu.Utility
 {
-    public class RectElement : VisualElement
+    [UxmlElement]
+    public partial class RectElement : VisualElement
     {
-        public new class UxmlFactory : UxmlFactory<RectElement, UxmlTraits> {}
-
-        public new class UxmlTraits : VisualElement.UxmlTraits
-        {
-            private UxmlFloatAttributeDescription _x = new UxmlFloatAttributeDescription() { name = "x", defaultValue = 0 };
-            private UxmlFloatAttributeDescription _y = new UxmlFloatAttributeDescription() { name = "y", defaultValue = 0 };
-            private UxmlFloatAttributeDescription _width = new UxmlFloatAttributeDescription() { name = "width", defaultValue = 0 };
-            private UxmlFloatAttributeDescription _height = new UxmlFloatAttributeDescription() { name = "height", defaultValue = 0 };
-
-            public override IEnumerable<UxmlChildElementDescription> uxmlChildElementsDescription { get { yield break; } }
-
-            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc)
-            {
-                base.Init(ve, bag, cc);
-                RectElement re = ve as RectElement;
-
-                re.x = _x.GetValueFromBag(bag, cc);
-                re.y = _y.GetValueFromBag(bag, cc);
-                re.width = _width.GetValueFromBag(bag, cc);
-                re.height = _height.GetValueFromBag(bag, cc);
-            }
-        }
-        
         private Rect m_Rect;
 
+        [UxmlAttribute]
         public float x
         {
             get => m_Rect.x;
@@ -42,6 +21,7 @@ namespace dkstlzu.Utility
             }
         }
 
+        [UxmlAttribute]
         public float y
         {
             get => m_Rect.y;
@@ -52,6 +32,7 @@ namespace dkstlzu.Utility
             }
         }
 
+        [UxmlAttribute]
         public float width
         {
             get => m_Rect.width;
@@ -68,6 +49,7 @@ namespace dkstlzu.Utility
             }
         }
 
+        [UxmlAttribute]
         public float height
         {
             get => m_Rect.height;

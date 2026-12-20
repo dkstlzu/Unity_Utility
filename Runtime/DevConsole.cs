@@ -50,11 +50,15 @@ namespace dkstlzu.Utility
 
         public event Action OnCommandStackUpdate;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            PreviousCommandStack.Clear();
+            NextCommandStack.Clear();
+        }
+
         void Awake()
         {
-            // PreviousCommandStack = new Stack<string>();
-            // NextCommandStack = new Stack<string>();
-
             InputField.onSubmit.AddListener(OnInputSubmit);
             InputField.onSelect.AddListener((str) => OnSelect());
             InputField.onDeselect.AddListener((str) => OnDeselect());

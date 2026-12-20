@@ -5,7 +5,7 @@ namespace dkstlzu.Utility
     public static class Math
     {
         /// <summary>
-        /// 인풋 값보다 크지만 가장 작은 2의 제곱수
+        /// 인풋 값보다 크거나 같은 가장 작은 2의 제곱수
         /// </summary>
         /// <param name="value">value > 0</param>
         public static int PowerOf2Ceiling(int value)
@@ -17,10 +17,9 @@ namespace dkstlzu.Utility
             
             int result = 1;
             
-            while (value > 1)
+            while (result < value)
             {
                 result <<= 1;
-                value >>= 1;
             }
 
             return result;
@@ -37,7 +36,8 @@ namespace dkstlzu.Utility
                 return -1;
             }
 
-            return PowerOf2Ceiling(value) - 1;
+            int ceiling = PowerOf2Ceiling(value);
+            return ceiling == value ? ceiling : ceiling >> 1;
         }
 
         /// <summary>

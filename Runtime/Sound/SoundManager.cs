@@ -201,8 +201,6 @@ namespace dkstlzu.Utility
             
             PlayingAudioSourceList.Add(source);
 
-            StartCoroutine(ReturnMovableSound(source));
-            
             if (!loop)
             {
                 StartCoroutine(ReturnMovableSound(source));
